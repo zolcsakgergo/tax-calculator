@@ -4,9 +4,7 @@ import { useState, useCallback } from "react";
 import { useTaxCalculator, TaxInputs } from "@/hooks/useTaxCalculator";
 import CalculatorForm from "@/components/CalculatorForm";
 import ResultsDisplay from "@/components/ResultsDisplay";
-import ContactModal from "@/components/ContactModal";
-import { Calculator, BookOpen, AlertTriangle, Sparkles, ChevronDown } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import {  AlertTriangle, ChevronDown } from "lucide-react";
 
 const DEFAULT_INPUTS: TaxInputs = {
   monthlyRevenueEUR: 3000,
@@ -46,7 +44,6 @@ function HeroBackground() {
 
 export default function Home() {
   const [inputs, setInputs] = useState<TaxInputs>(DEFAULT_INPUTS);
-  const [contactOpen, setContactOpen] = useState(false);
 
   const handleChange = useCallback((next: TaxInputs) => setInputs(next), []);
   const comparison = useTaxCalculator(inputs);
@@ -60,60 +57,24 @@ export default function Home() {
       >
         <HeroBackground />
         <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-[rgba(201,168,76,0.05)] mb-5 fade-in-up">
-            <Sparkles size={11} style={{ color: "var(--gold)" }} />
-            <span className="text-[11px] tracking-widest uppercase" style={{ color: "var(--gold-dim)" }}>
-              Fiscalitate Creatori Digitali · România 2026
-            </span>
-          </div>
-
           <h1 className="font-display text-4xl md:text-5xl font-bold leading-tight mb-3 fade-in-up delay-1" style={{ color: "var(--parchment)" }}>
-            <span className="text-gold-gradient">Creator</span>{" "}
-            <em>Tax Hub</em>
+            <span className="text-gold-gradient">Creator Tax Hub</span>
           </h1>
-          <p className="text-base md:text-lg max-w-xl mx-auto mb-6 fade-in-up delay-2"
-            style={{ color: "var(--text-secondary)", fontFamily: "'DM Sans', sans-serif", fontWeight: 300 }}>
+          <p className="text-base md:text-lg max-w-xl mx-auto mb-2 fade-in-up delay-2"
+            style={{ color: "var(--text-secondary)", fontFamily: "'Poppins', sans-serif", fontWeight: 300 }}>
             Compară impozitarea{" "}
             <strong style={{ color: "var(--parchment)", fontWeight: 500 }}>PFA sistem real</strong> vs.{" "}
             <strong style={{ color: "var(--parchment)", fontWeight: 500 }}>Microîntreprindere (SRL)</strong>{" "}
             și descoperă structura optimă pentru veniturile tale din online.
           </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 fade-in-up delay-3">
-            <Button
-              onClick={() => document.getElementById("calculator")?.scrollIntoView({ behavior: "smooth" })}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded text-sm font-medium transition-all duration-200 hover:brightness-110"
-              style={{ background: "linear-gradient(135deg, var(--gold-dim) 0%, var(--gold) 100%)", color: "var(--obsidian)" }}
-            >
-              <Calculator size={15} />
-              Calculează acum
-            </Button>
-            <Button
-              onClick={() => setContactOpen(true)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded text-sm font-medium border transition-all duration-200"
-              style={{ borderColor: "var(--border)", color: "var(--parchment-dim)" }}
-              onMouseOver={(e) => {
-                (e.currentTarget as HTMLButtonElement).style.borderColor = "var(--gold-dim)";
-                (e.currentTarget as HTMLButtonElement).style.color = "var(--parchment)";
-              }}
-              onMouseOut={(e) => {
-                (e.currentTarget as HTMLButtonElement).style.borderColor = "var(--border)";
-                (e.currentTarget as HTMLButtonElement).style.color = "var(--parchment-dim)";
-              }}
-            >
-              <BookOpen size={15} />
-              Consultă un contabil verificat
-            </Button>
-          </div>
-
-          <div className="mt-8 flex justify-center fade-in-up delay-4">
+          <div className="mt-3 flex justify-center fade-in-up delay-4">
             <ChevronDown size={18} className="pulse-gold" style={{ color: "var(--text-muted)" }} />
           </div>
         </div>
       </header>
 
       {/* Calculator main */}
-      <main id="calculator" className="flex-1 max-w-5xl mx-auto w-full px-4 py-10 space-y-8">
+      <main id="calculator" className="flex-1 max-w-5xl mx-auto w-full px-4 space-y-8">
 
         {/* Quick stat bar */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 fade-in-up">
@@ -135,14 +96,13 @@ export default function Home() {
         <CalculatorForm inputs={inputs} onChange={handleChange} />
 
         {/* Divider */}
-        <div className="ornament-divider text-[11px] tracking-widest uppercase fade-in-up delay-3">
+        <div className="ornament-divider text-2.75 tracking-widest uppercase fade-in-up delay-3">
           <span style={{ color: "var(--text-muted)" }}>rezultate estimate</span>
         </div>
 
-        {/* Results */}
         <ResultsDisplay comparison={comparison} srlHasEmployee={inputs.srlHasEmployee} />
 
-        {/* Accountant CTA */}
+        {/* Accountant CTA
         <div
           className="relative overflow-hidden rounded-lg p-6 text-center border fade-in-up"
           style={{
@@ -167,10 +127,9 @@ export default function Home() {
               Rezervă o consultație gratuită
             </Button>
           </div>
-        </div>
+        </div> */}
       </main>
 
-      {/* Non-dismissible disclaimer footer */}
       <footer
         className="border-t mt-4"
         style={{ borderColor: "rgba(201,168,76,0.1)", background: "var(--obsidian-2)" }}
@@ -206,7 +165,7 @@ export default function Home() {
         </div>
       </footer>
 
-      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
+      {/* <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} /> */}
     </>
   );
 }

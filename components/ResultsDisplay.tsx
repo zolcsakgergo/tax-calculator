@@ -25,9 +25,9 @@ const CustomTooltip = ({ active, payload }: { active?: boolean; payload?: Toolti
       background: "var(--obsidian-4)",
       border: "1px solid var(--border)",
       color: "var(--parchment)",
-      fontFamily: "'DM Sans', sans-serif",
+      fontFamily: "'Poppins', sans-serif",
     }}>
-      <p style={{ color: "var(--gold)", fontFamily: "'Playfair Display', serif", marginBottom: 4 }}>
+      <p style={{ color: "var(--gold)", fontFamily: "'Poppins', sans-serif", marginBottom: 4 }}>
         {payload[0].name}
       </p>
       <p className="font-mono-num">{formatRON(payload[0].value)} RON</p>
@@ -231,7 +231,7 @@ function ComparisonChart({ comparison }: { comparison: TaxComparison }) {
           />
           <XAxis
             dataKey="name"
-            tick={{ fill: "var(--text-muted)", fontSize: 11, fontFamily: "DM Sans" }}
+            tick={{ fill: "var(--text-muted)", fontSize: 11, fontFamily: "Poppins" }}
             axisLine={{ stroke: "var(--border)" }}
             tickLine={false}
           />
@@ -246,7 +246,7 @@ function ComparisonChart({ comparison }: { comparison: TaxComparison }) {
           <Legend
             wrapperStyle={{
               fontSize: "11px",
-              fontFamily: "DM Sans",
+              fontFamily: "Poppins",
               color: "var(--text-secondary)",
               paddingTop: "12px",
             }}
