@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { Switch } from "@/components/ui/switch";
+import { Button } from "./ui/button";
 
 interface Props {
   inputs: TaxInputs;
@@ -22,7 +23,7 @@ function Tooltip({ text }: { text: string }) {
   const [show, setShow] = useState(false);
   return (
     <span className="relative inline-flex items-center">
-      <button
+      <Button
         type="button"
         onMouseEnter={() => setShow(true)}
         onMouseLeave={() => setShow(false)}
@@ -32,7 +33,7 @@ function Tooltip({ text }: { text: string }) {
         className="ml-1 text-(--text-muted) hover:text-(--gold) transition-colors"
       >
         <Info size={13} />
-      </button>
+      </Button>
       {show && (
         <span className="absolute left-6 top-1/2 -translate-y-1/2 z-50 w-56 px-3 py-2 text-xs leading-relaxed bg-(--obsidian-4) border border-border rounded text-(--parchment-dim) shadow-xl pointer-events-none">
           {text}
@@ -46,25 +47,32 @@ interface FieldProps {
   label: string;
   tooltip?: string;
   icon: React.ReactNode;
-  value: string;
-  onChange: (val: string) => void;
+  numericValue: number;
+  onChange: (val: number) => void;
   suffix?: string;
   prefix?: string;
-  min?: number;
-  step?: number;
 }
 
 function InputField({
   label,
   tooltip,
   icon,
-  value,
+  numericValue,
   onChange,
   suffix,
   prefix,
-  min = 0,
-  step = 100,
 }: FieldProps) {
+  const [raw, setRaw] = useState(() => String(numericValue));
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value.replace(",", ".");
+    // Block anything that isn't a valid partial decimal (digits + at most one dot)
+    if (!/^\d*\.?\d*$/.test(val)) return;
+    setRaw(val);
+    const n = parseFloat(val);
+    if (!isNaN(n) && n >= 0) onChange(n);
+  };
+
   return (
     <div className="space-y-2">
       <label className="flex items-center gap-1.5 text-[11px] font-medium tracking-widest uppercase text-(--text-muted)">
@@ -79,11 +87,10 @@ function InputField({
           </span>
         )}
         <input
-          type="number"
-          min={min}
-          step={step}
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
+          type="text"
+          inputMode="decimal"
+          value={raw}
+          onChange={handleChange}
           className="tax-input w-full rounded px-3 py-2.5 pl-9 pr-14 text-sm"
           style={{ paddingLeft: prefix ? "3.5rem" : undefined }}
         />
@@ -167,11 +174,8 @@ export default function CalculatorForm({ inputs, onChange }: Props) {
   const set = <K extends keyof TaxInputs>(key: K, value: TaxInputs[K]) =>
     onChange({ ...inputs, [key]: value });
 
-  const setNum = (key: keyof TaxInputs) => (val: string) => {
-    const n = parseFloat(val);
-    if (!isNaN(n) && n >= 0) set(key, n as never);
-    else if (val === "" || val === "0") set(key, 0 as never);
-  };
+  const setNum = (key: keyof TaxInputs) => (val: number) =>
+    set(key, val as never);
 
   return (
     <div className="geo-border rounded-lg p-6 diagonal-accent fade-in-up">
@@ -189,31 +193,27 @@ export default function CalculatorForm({ inputs, onChange }: Props) {
           label="Venituri lunare"
           tooltip="Suma totală încasată lunar din activitatea de creator digital (OnlyFans, YouTube, etc.)"
           icon={<Euro size={15} />}
-          value={String(inputs.monthlyRevenueEUR)}
+          numericValue={inputs.monthlyRevenueEUR}
           onChange={setNum("monthlyRevenueEUR")}
           suffix="EUR/lună"
-          step={500}
         />
 
         <InputField
           label="Cheltuieli lunare"
           tooltip="Cheltuielile deductibile aferente activității (echipamente, software, marketing, etc.)"
           icon={<ShoppingBag size={15} />}
-          value={String(inputs.monthlyExpensesEUR)}
+          numericValue={inputs.monthlyExpensesEUR}
           onChange={setNum("monthlyExpensesEUR")}
           suffix="EUR/lună"
-          step={100}
         />
 
         <InputField
           label="Curs EUR → RON"
           tooltip="Cursul de schimb utilizat pentru conversie. Implicit 5.0 lei/euro (referință BNR 2026)"
           icon={<TrendingUp size={15} />}
-          value={String(inputs.eurToRon)}
+          numericValue={inputs.eurToRon}
           onChange={setNum("eurToRon")}
           suffix="RON"
-          step={0.01}
-          min={1}
         />
 
         <SelectField

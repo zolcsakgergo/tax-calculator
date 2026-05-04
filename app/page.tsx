@@ -6,6 +6,7 @@ import CalculatorForm from "@/components/CalculatorForm";
 import ResultsDisplay from "@/components/ResultsDisplay";
 import ContactModal from "@/components/ContactModal";
 import { Calculator, BookOpen, AlertTriangle, Sparkles, ChevronDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const DEFAULT_INPUTS: TaxInputs = {
   monthlyRevenueEUR: 3000,
@@ -79,15 +80,15 @@ export default function Home() {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 fade-in-up delay-3">
-            <button
+            <Button
               onClick={() => document.getElementById("calculator")?.scrollIntoView({ behavior: "smooth" })}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded text-sm font-medium transition-all duration-200 hover:brightness-110"
               style={{ background: "linear-gradient(135deg, var(--gold-dim) 0%, var(--gold) 100%)", color: "var(--obsidian)" }}
             >
               <Calculator size={15} />
               Calculează acum
-            </button>
-            <button
+            </Button>
+            <Button
               onClick={() => setContactOpen(true)}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded text-sm font-medium border transition-all duration-200"
               style={{ borderColor: "var(--border)", color: "var(--parchment-dim)" }}
@@ -102,7 +103,7 @@ export default function Home() {
             >
               <BookOpen size={15} />
               Consultă un contabil verificat
-            </button>
+            </Button>
           </div>
 
           <div className="mt-8 flex justify-center fade-in-up delay-4">
@@ -157,14 +158,14 @@ export default function Home() {
             <p className="text-sm mb-4 max-w-md mx-auto" style={{ color: "var(--text-muted)" }}>
               Contabilii noștri parteneri sunt specializați în fiscalitatea creatorilor de conținut din România.
             </p>
-            <button
+            <Button
               onClick={() => setContactOpen(true)}
               className="inline-flex items-center gap-2 px-6 py-2.5 rounded text-sm font-semibold transition-all duration-200 hover:brightness-110 active:scale-[0.98]"
               style={{ background: "linear-gradient(135deg, var(--gold-dim) 0%, var(--gold) 100%)", color: "var(--obsidian)" }}
             >
               <BookOpen size={15} />
               Rezervă o consultație gratuită
-            </button>
+            </Button>
           </div>
         </div>
       </main>

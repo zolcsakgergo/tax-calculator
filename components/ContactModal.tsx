@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { X, Send, Phone, Mail, User, MessageSquare, CheckCircle } from "lucide-react";
+import { Button } from "./ui/button";
 
 interface Props {
   open: boolean;
@@ -46,12 +47,12 @@ export default function ContactModal({ open, onClose }: Props) {
               Echipa noastră te va contacta în 24h
             </p>
           </div>
-          <button
+          <Button
             onClick={onClose}
             className="p-1.5 rounded hover:bg-(--obsidian-4) text-(--text-muted) hover:text-(--parchment) transition-colors"
           >
             <X size={16} />
-          </button>
+          </Button>
         </div>
 
         {/* Body */}
@@ -67,12 +68,12 @@ export default function ContactModal({ open, onClose }: Props) {
                   Un contabil specializat în fiscalitate pentru creatori te va contacta în cel mult 24 ore.
                 </p>
               </div>
-              <button
+              <Button
                 onClick={onClose}
                 className="mt-4 px-6 py-2.5 rounded text-sm font-medium bg-(--obsidian-4) border border-border text-(--parchment-dim) hover:border-(--gold-dim) transition-colors"
               >
                 Închide
-              </button>
+              </Button >
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -111,7 +112,7 @@ export default function ContactModal({ open, onClose }: Props) {
                 </div>
               </div>
 
-              <button
+              <Button
                 type="submit"
                 disabled={loading}
                 className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded font-medium text-sm transition-all duration-200 disabled:opacity-60"
@@ -126,7 +127,7 @@ export default function ContactModal({ open, onClose }: Props) {
                   <Send size={14} />
                 )}
                 {loading ? "Se trimite..." : "Trimite cererea"}
-              </button>
+              </Button>
 
               <p className="text-[11px] text-center text-(--text-muted) leading-relaxed">
                 Datele tale sunt confidențiale și nu vor fi partajate cu terți.
