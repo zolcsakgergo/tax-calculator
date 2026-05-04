@@ -4,7 +4,6 @@ import { useMemo } from "react";
 
 // ─── Constants (2026 Romanian Fiscal) ────────────────────────────────────────
 const MIN_SALARY_RON = 3_700;          // Salariul minim brut 2026
-const EUR_TO_RON_DEFAULT = 5.0;
 
 // CAS brackets (multiples of min salary)
 const CAS_CAP_12 = MIN_SALARY_RON * 12;  // 44,400 RON

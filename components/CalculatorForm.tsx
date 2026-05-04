@@ -29,12 +29,12 @@ function Tooltip({ text }: { text: string }) {
         onFocus={() => setShow(true)}
         onBlur={() => setShow(false)}
         aria-label="Mai multe informații"
-        className="ml-1 text-[var(--text-muted)] hover:text-[var(--gold)] transition-colors"
+        className="ml-1 text-(--text-muted) hover:text-(--gold) transition-colors"
       >
         <Info size={13} />
       </button>
       {show && (
-        <span className="absolute left-6 top-1/2 -translate-y-1/2 z-50 w-56 px-3 py-2 text-xs leading-relaxed bg-[var(--obsidian-4)] border border-[var(--border)] rounded text-[var(--parchment-dim)] shadow-xl pointer-events-none">
+        <span className="absolute left-6 top-1/2 -translate-y-1/2 z-50 w-56 px-3 py-2 text-xs leading-relaxed bg-(--obsidian-4) border border-border rounded text-(--parchment-dim) shadow-xl pointer-events-none">
           {text}
         </span>
       )}
@@ -67,14 +67,14 @@ function InputField({
 }: FieldProps) {
   return (
     <div className="space-y-2">
-      <label className="flex items-center gap-1.5 text-[11px] font-medium tracking-widest uppercase text-[var(--text-muted)]">
+      <label className="flex items-center gap-1.5 text-[11px] font-medium tracking-widest uppercase text-(--text-muted)">
         {label}
         {tooltip && <Tooltip text={tooltip} />}
       </label>
       <div className="relative flex items-center">
-        <span className="absolute left-3 text-[var(--gold-dim)]">{icon}</span>
+        <span className="absolute left-3 text-(--gold-dim)">{icon}</span>
         {prefix && (
-          <span className="absolute left-9 font-mono-num text-sm text-[var(--text-muted)]">
+          <span className="absolute left-9 font-mono-num text-sm text-(--text-muted)">
             {prefix}
           </span>
         )}
@@ -88,7 +88,7 @@ function InputField({
           style={{ paddingLeft: prefix ? "3.5rem" : undefined }}
         />
         {suffix && (
-          <span className="absolute right-3 font-mono-num text-xs text-[var(--text-muted)] pointer-events-none">
+          <span className="absolute right-3 font-mono-num text-xs text-(--text-muted) pointer-events-none">
             {suffix}
           </span>
         )}
@@ -109,15 +109,15 @@ function Toggle({
   onChange: (val: boolean) => void;
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 py-2.5 px-3.5 rounded bg-[var(--obsidian-4)] border border-[var(--border)]">
-      <span className="text-sm text-[var(--parchment-dim)] flex items-center gap-1">
+    <div className="flex items-center justify-between gap-4 py-2.5 px-3.5 rounded bg-(--obsidian-4) border border-border">
+      <span className="text-sm text-(--parchment-dim) flex items-center gap-1">
         {label}
         {tooltip && <Tooltip text={tooltip} />}
       </span>
       <Switch
         checked={checked}
         onCheckedChange={(val) => onChange(val)}
-        className="data-checked:bg-[var(--gold-dim)] data-unchecked:bg-[var(--obsidian-3)] border border-[var(--border)] data-checked:border-[var(--gold)]"
+        className="data-checked:bg-(--gold-dim) data-unchecked:bg-(--obsidian-3) border border-border data-checked:border-(--gold)"
       />
     </div>
   );
@@ -138,7 +138,7 @@ function SelectField({
 }) {
   return (
     <div className="space-y-2">
-      <label className="flex items-center gap-1.5 text-[11px] font-medium tracking-widest uppercase text-[var(--text-muted)]">
+      <label className="flex items-center gap-1.5 text-[11px] font-medium tracking-widest uppercase text-(--text-muted)">
         {label}
         {tooltip && <Tooltip text={tooltip} />}
       </label>
@@ -156,7 +156,7 @@ function SelectField({
         </select>
         <ChevronDown
           size={14}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-(--text-muted) pointer-events-none"
         />
       </div>
     </div>
@@ -176,10 +176,10 @@ export default function CalculatorForm({ inputs, onChange }: Props) {
   return (
     <div className="geo-border rounded-lg p-6 diagonal-accent fade-in-up">
       <div className="mb-5">
-        <h2 className="font-display text-lg font-semibold text-[var(--parchment)] mb-0.5">
+        <h2 className="font-display text-lg font-semibold text-(--parchment) mb-0.5">
           Date financiare
         </h2>
-        <p className="text-xs text-[var(--text-muted)]">
+        <p className="text-xs text-(--text-muted)">
           Completează cifrele lunare în EUR
         </p>
       </div>
@@ -229,7 +229,7 @@ export default function CalculatorForm({ inputs, onChange }: Props) {
       </div>
 
       <div className="mt-5 space-y-2.5">
-        <p className="text-[11px] font-medium tracking-widest uppercase text-[var(--text-muted)] mb-3">
+        <p className="text-[11px] font-medium tracking-widest uppercase text-(--text-muted) mb-3">
           Situație personală
         </p>
 
@@ -249,7 +249,7 @@ export default function CalculatorForm({ inputs, onChange }: Props) {
       </div>
 
       {/* Rate summary strip */}
-      <div className="mt-5 pt-4 border-t border-[var(--border)] grid grid-cols-3 gap-3">
+      <div className="mt-5 pt-4 border-t border-border grid grid-cols-3 gap-3">
         {[
           {
             icon: <Briefcase size={13} />,
@@ -269,13 +269,13 @@ export default function CalculatorForm({ inputs, onChange }: Props) {
         ].map((item) => (
           <div
             key={item.label}
-            className="flex flex-col items-center gap-1 py-2 px-3 rounded bg-[var(--obsidian-4)] border border-[var(--border)]"
+            className="flex flex-col items-center gap-1 py-2 px-3 rounded bg-(--obsidian-4) border border-border"
           >
-            <span className="text-[var(--gold-dim)]">{item.icon}</span>
-            <span className="font-mono-num text-base font-semibold text-[var(--gold)]">
+            <span className="text-(--gold-dim)">{item.icon}</span>
+            <span className="font-mono-num text-base font-semibold text-(--gold)">
               {item.value}
             </span>
-            <span className="text-[10px] text-[var(--text-muted)] text-center leading-tight">
+            <span className="text-[10px] text-(--text-muted) text-center leading-tight">
               {item.label}
             </span>
           </div>

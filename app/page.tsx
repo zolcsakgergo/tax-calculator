@@ -59,7 +59,7 @@ export default function Home() {
       >
         <HeroBackground />
         <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[rgba(201,168,76,0.05)] mb-5 fade-in-up">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-[rgba(201,168,76,0.05)] mb-5 fade-in-up">
             <Sparkles size={11} style={{ color: "var(--gold)" }} />
             <span className="text-[11px] tracking-widest uppercase" style={{ color: "var(--gold-dim)" }}>
               Fiscalitate Creatori Digitali · România 2026
@@ -179,7 +179,7 @@ export default function Home() {
             className="flex gap-3 p-4 rounded-lg border"
             style={{ borderColor: "rgba(201,168,76,0.15)", background: "rgba(201,168,76,0.03)" }}
           >
-            <AlertTriangle size={16} className="flex-shrink-0 mt-0.5" style={{ color: "var(--gold-dim)" }} />
+            <AlertTriangle size={16} className="shrink-0 mt-0.5" style={{ color: "var(--gold-dim)" }} />
             <p className="text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>
               <strong style={{ color: "var(--parchment-dim)" }}>
                 Instrument estimativ cu scop educațional exclusiv.
